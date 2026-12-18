@@ -37,7 +37,7 @@ describe("App", () => {
     });
     expect(screen.getByRole("dialog")).toBeTruthy();
     expect(screen.getByRole("button", { name: /play again/i })).toBeTruthy();
-    expect(Number(localStorage.getItem("APPNAME-best"))).toBe(20);
+    expect(Number(localStorage.getItem("ABCD Adventure-best"))).toBe(20);
   });
 
   it("restarts the engine on play again", () => {

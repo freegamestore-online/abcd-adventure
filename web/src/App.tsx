@@ -32,7 +32,7 @@ export default function App() {
   const [runId, setRunId] = useState(0);
   const [score, setScore] = useState(0);
   const [pops, setPops] = useState<{ id: number; points: number; x: number; y: number }[]>([]);
-  const [best, updateBest] = useHighScore("APPNAME-best");
+  const [best, updateBest] = useHighScore("ABCD Adventure-best");
   const [isNewBest, setIsNewBest] = useState(false);
   const scoreRef = useRef(0);
   const bestRef = useRef(best);
@@ -86,10 +86,10 @@ export default function App() {
 
   if (phase === "start") {
     return (
-      <GameShell topbar={<GameTopbar title="APPNAME" score={0} />}>
+      <GameShell topbar={<GameTopbar title="ABCD Adventure" score={0} />}>
         <GameAuth />
         <StartScreen
-          title="APPNAME"
+          title="ABCD Adventure"
           tagline="Catch the falling fruit."
           howToPlay={HOW_TO_PLAY}
           onPlay={start}
@@ -102,7 +102,7 @@ export default function App() {
     <GameShell
       topbar={
         <GameTopbar
-          title="APPNAME"
+          title="ABCD Adventure"
           showScore
           score={score}
           stats={[{ label: "Best", value: best }]}

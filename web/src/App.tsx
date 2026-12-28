@@ -16,7 +16,7 @@ type Letter = {
 };
 
 const LETTERS: Letter[] = [
-  { letter: "A", word: "Adelaide", emoji: "🏙️", color: "bg-red-100 text-red-700" },
+  { letter: "A", word: "Apple", emoji: "🍎", color: "bg-red-100 text-red-700" },
   { letter: "B", word: "Ball", emoji: "⚽", color: "bg-orange-100 text-orange-700" },
   { letter: "C", word: "Cat", emoji: "🐱", color: "bg-amber-100 text-amber-800" },
   { letter: "D", word: "Dog", emoji: "🐶", color: "bg-yellow-100 text-yellow-800" },

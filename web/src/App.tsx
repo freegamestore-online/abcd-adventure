@@ -53,6 +53,10 @@ function speak(letter: Letter) {
   window.speechSynthesis.speak(utterance);
 }
 
+function letterPair(letter: string) {
+  return `${letter}${letter.toLowerCase()}`;
+}
+
 export default function App() {
   const [mode, setMode] = useState<"learn" | "quiz">("learn");
   const [selected, setSelected] = useState<Letter | null>(null);
@@ -156,7 +160,7 @@ export default function App() {
                   className={`flex min-h-16 flex-col items-center justify-center rounded-2xl border-2 border-transparent shadow-sm transition active:scale-95 sm:min-h-20 ${item.color}`}
                   aria-label={`${item.letter} for ${item.word}`}
                 >
-                  <span className="font-display text-3xl font-bold leading-none sm:text-4xl">{item.letter}</span>
+                  <span className="font-display text-3xl font-bold leading-none sm:text-4xl">{letterPair(item.letter)}</span>
                   <span className="mt-1 max-w-full truncate px-1 text-xs font-bold sm:text-sm">{item.word}</span>
                 </button>
               ))}
@@ -188,7 +192,7 @@ export default function App() {
                       aria-label={`Letter ${option.letter}`}
                       aria-pressed={answer === option.letter}
                     >
-                      {option.letter}
+                      {letterPair(option.letter)}
                     </button>
                   );
                 })}
@@ -211,7 +215,7 @@ export default function App() {
       <GameModal open={selected !== null} onClose={() => setSelected(null)} title="Letter">
         {selected && (
           <div className="flex min-h-72 flex-col items-center justify-center text-center">
-            <div className="font-display text-8xl font-bold text-accent sm:text-9xl">{selected.letter}</div>
+            <div className="font-display text-8xl font-bold text-accent sm:text-9xl">{letterPair(selected.letter)}</div>
             <div className="mt-2 text-3xl sm:text-4xl" aria-label={selected.word}>{selected.emoji}</div>
             <div className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">{selected.word}</div>
             <GameButton variant="primary" size="lg" block onClick={() => speak(selected)}>

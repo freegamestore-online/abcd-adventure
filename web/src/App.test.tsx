@@ -16,6 +16,7 @@ describe("App", () => {
   it("opens a letter card and can close it", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "A for Adelaide" }));
+    expect(screen.getAllByText("Aa")).toHaveLength(2);
     expect(screen.getByRole("button", { name: "Hear it again" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /close/i }));
     expect(screen.queryByRole("button", { name: "Hear it again" })).toBeNull();
